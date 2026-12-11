@@ -20,179 +20,212 @@
       <div class="loading-bar-track">
         <div class="loading-bar-fill"></div>
       </div>
-      <span class="loading-sub">Cargando sistema local...</span>
+      <span class="loading-sub">Sincronizando sistema local...</span>
     </div>
   </div>
 
-  <!-- Encabezado y navegación de 3 secciones -->
+  <!-- Encabezado estilo panel limpio + 3 pestañas con subrayado morado -->
   <header class="topbar">
-    <div class="brand-row">
-      <div class="brand-identity">
-        <img
-          src="https://i.imgur.com/1mfWdNw.png"
-          alt="FlowyFit"
-          class="brand-icon"
-        />
-        <div>
-          <h1 class="brand-name">FlowyFit</h1>
-          <p class="brand-tag">Ritmo real · Evidencia · Calificación 1–10</p>
+    <div class="header-inner">
+      <div class="profile-strip">
+        <div class="profile-left">
+          <div class="profile-name">FlowyFit</div>
+          <div class="profile-state" id="api-status">Focused · Reloj real activo</div>
+        </div>
+        <div class="profile-flower-badge" title="Estado actual">
+          <img
+            id="header-flower-img"
+            src="https://i.imgur.com/gdtazbn.png"
+            alt="Estado FlowyFit"
+          />
         </div>
       </div>
-      <div class="live-status-pill" id="api-status">
-        <span class="status-dot"></span>
-        <span>Reloj persistente activo</span>
-      </div>
-    </div>
 
-    <nav class="tabs" role="tablist" aria-label="Secciones de FlowyFit">
-      <button
-        type="button"
-        class="tab-btn is-active"
-        data-tab="crear"
-        role="tab"
-        aria-selected="true"
-      >
-        Crear
-      </button>
-      <button
-        type="button"
-        class="tab-btn"
-        data-tab="objetivos"
-        role="tab"
-        aria-selected="false"
-      >
-        Objetivos
-      </button>
-      <button
-        type="button"
-        class="tab-btn"
-        data-tab="records"
-        role="tab"
-        aria-selected="false"
-      >
-        Récords
-      </button>
-    </nav>
+      <div class="page-heading-row">
+        <div>
+          <p class="mini-kicker">FLOWYFIT</p>
+          <h1 class="page-title">Ritmo &amp; Objetivos</h1>
+        </div>
+        <img
+          src="https://i.imgur.com/1mfWdNw.png"
+          alt="Icono FlowyFit"
+          class="mini-brand-icon"
+        />
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Secciones de FlowyFit">
+        <button
+          type="button"
+          class="tab-btn"
+          data-tab="crear"
+          role="tab"
+          aria-selected="false"
+        >
+          Crear
+        </button>
+        <button
+          type="button"
+          class="tab-btn is-active"
+          data-tab="objetivos"
+          role="tab"
+          aria-selected="true"
+        >
+          Objetivos
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          data-tab="records"
+          role="tab"
+          aria-selected="false"
+        >
+          Récords
+        </button>
+      </nav>
+    </div>
   </header>
 
   <main class="container">
     <!-- SECCIÓN 1: CREAR -->
-    <section id="tab-crear" class="tab-panel is-active" role="tabpanel">
-      <div class="panel-header">
-        <h2>Crear y gestionar objetivos</h2>
-        <p>Define qué vas a hacer, a qué hora y cuánto tiempo estimado te toma.</p>
+    <section id="tab-crear" class="tab-panel" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-top">
+          <div>
+            <h2 class="accent-title">Nuevo objetivo / recordatorio</h2>
+            <p class="muted-sm">Define título, fecha, hora y tiempo estimado en minutos.</p>
+          </div>
+          <div class="ring-stat" style="--ring-pct: 100%; --ring-color: var(--pastel-purple);">
+            <div class="ring-inner">
+              <img src="https://i.imgur.com/1mfWdNw.png" alt="Crear" class="handdrawn-icon" />
+            </div>
+          </div>
+        </div>
+
+        <form id="goal-form" class="form-grid">
+          <input type="hidden" id="goal-edit-id" />
+
+          <div class="field field-full">
+            <label for="goal-title">Título</label>
+            <input
+              type="text"
+              id="goal-title"
+              placeholder="Ej. Strength / Cardio / Código"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="goal-date">Fecha</label>
+            <input type="date" id="goal-date" required />
+          </div>
+
+          <div class="field">
+            <label for="goal-time">Hora</label>
+            <input type="time" id="goal-time" required />
+          </div>
+
+          <div class="field">
+            <label for="goal-estimated">Tiempo estimado (min)</label>
+            <input
+              type="number"
+              id="goal-estimated"
+              min="1"
+              max="1440"
+              value="30"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="goal-note">Nota (opcional)</label>
+            <input
+              type="text"
+              id="goal-note"
+              placeholder="Detalle o criterio de cierre"
+            />
+          </div>
+
+          <div class="form-actions field-full">
+            <button type="submit" class="btn btn-primary" id="save-goal-btn">
+              Guardar objetivo
+            </button>
+            <button type="button" class="btn btn-ghost hidden" id="cancel-edit-btn">
+              Cancelar edición
+            </button>
+          </div>
+        </form>
       </div>
 
-      <form id="goal-form" class="card form-grid">
-        <input type="hidden" id="goal-edit-id" />
-
-        <div class="field field-full">
-          <label for="goal-title">Título del objetivo o recordatorio</label>
-          <input
-            type="text"
-            id="goal-title"
-            placeholder="Ej. Entrenar 30 min, avanzar código, ordenar cuarto..."
-            required
-          />
-        </div>
-
-        <div class="field">
-          <label for="goal-date">Fecha</label>
-          <input type="date" id="goal-date" required />
-        </div>
-
-        <div class="field">
-          <label for="goal-time">Hora programada</label>
-          <input type="time" id="goal-time" required />
-        </div>
-
-        <div class="field">
-          <label for="goal-estimated">Tiempo estimado (minutos)</label>
-          <input
-            type="number"
-            id="goal-estimated"
-            min="1"
-            max="1440"
-            value="25"
-            required
-          />
-        </div>
-
-        <div class="field">
-          <label for="goal-note">Nota rápida (opcional)</label>
-          <input
-            type="text"
-            id="goal-note"
-            placeholder="Qué cuenta como terminado..."
-          />
-        </div>
-
-        <div class="form-actions field-full">
-          <button type="submit" class="btn btn-primary" id="save-goal-btn">
-            Guardar objetivo
-          </button>
-          <button type="button" class="btn btn-ghost hidden" id="cancel-edit-btn">
-            Cancelar edición
-          </button>
-        </div>
-      </form>
-
-      <div class="section-subtitle-row">
-        <h3>Objetivos guardados</h3>
+      <div class="section-bar">
+        <h3>Objetivos creados</h3>
         <span id="created-count" class="badge">0</span>
       </div>
       <div id="created-list" class="stack-list"></div>
     </section>
 
-    <!-- SECCIÓN 2: OBJETIVOS (CRONÓMETRO + FLOR + EVIDENCIA) -->
-    <section id="tab-objetivos" class="tab-panel" role="tabpanel">
-      <div class="panel-header">
-        <h2>Objetivos del día</h2>
-        <p>Inicia tu tarea, mide el tiempo real (incluso con pantalla bloqueada) y sube evidencia.</p>
-      </div>
-
-      <!-- Consola activa con círculo de flor a un lado -->
-      <div class="card active-console">
-        <div class="console-info">
-          <span class="eyebrow">SESIÓN EN CURSO</span>
-          <h3 id="active-goal-title">Ningún objetivo iniciado</h3>
-          <p id="active-goal-meta" class="muted">
-            Selecciona "Iniciar" en cualquiera de tus objetivos de abajo.
-          </p>
-
-          <div class="timer-readout" id="live-timer">00:00:00</div>
-          <div class="score-preview" id="live-score-preview">
-            Estimado: -- min · Calificación proyectada: --/10
+    <!-- SECCIÓN 2: OBJETIVOS -->
+    <section id="tab-objetivos" class="tab-panel is-active" role="tabpanel">
+      <!-- Tarjeta principal tipo sesión activa con anillo y flor a un lado -->
+      <article class="panel-card is-highlighted">
+        <div class="card-split">
+          <div class="card-copy">
+            <h2 class="accent-title" id="active-goal-title">Sin sesión activa</h2>
+            <p class="muted-sm" id="active-goal-meta">
+              Elige un objetivo abajo y presiona Iniciar para medir en tiempo real.
+            </p>
           </div>
 
-          <div class="console-controls">
-            <button type="button" class="btn btn-primary" id="btn-pause-resume" disabled>
-              Pausar
-            </button>
-            <button type="button" class="btn btn-success" id="btn-finish" disabled>
-              Acabado (con foto)
-            </button>
-            <button type="button" class="btn btn-danger" id="btn-cancel-active" disabled>
-              Cancelar
-            </button>
+          <div
+            class="ring-stat"
+            id="active-ring-stat"
+            style="--ring-pct: 0%; --ring-color: var(--pastel-purple);"
+          >
+            <div class="ring-inner">
+              <img
+                id="active-flower-img"
+                src="https://i.imgur.com/gdtazbn.png"
+                alt="Flor de calificación"
+                class="handdrawn-icon"
+              />
+            </div>
           </div>
         </div>
 
-        <!-- Círculo con personaje/flor de calificación -->
-        <div class="flower-ring-wrap">
-          <div class="flower-ring" id="active-flower-ring">
-            <img
-              id="active-flower-img"
-              src="https://i.imgur.com/gdtazbn.png"
-              alt="Personaje de calificación FlowyFit"
-            />
+        <!-- Caja secundaria tipo ventana de tiempo / progreso -->
+        <div class="sub-window-box">
+          <div class="window-header-row">
+            <div>
+              <div class="window-title">Tiempo &amp; ventana de ritmo</div>
+              <div class="window-sub" id="live-score-preview">
+                Estimado: -- min · Calificación: --/10
+              </div>
+            </div>
+            <div class="timer-readout" id="live-timer">00:00:00</div>
           </div>
-          <span class="flower-score-label" id="active-flower-label">Calificación: --/10</span>
-        </div>
-      </div>
 
-      <div class="section-subtitle-row">
-        <h3>Lista de objetivos</h3>
+          <div class="progress-track">
+            <div class="progress-fill" id="pace-progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div class="window-footer-row">
+            <span class="muted-xs" id="active-flower-label">Flor: --</span>
+            <div class="console-controls">
+              <button type="button" class="btn btn-ghost" id="btn-pause-resume" disabled>
+                Pausar
+              </button>
+              <button type="button" class="btn btn-success" id="btn-finish" disabled>
+                Acabado (foto)
+              </button>
+              <button type="button" class="btn btn-danger" id="btn-cancel-active" disabled>
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-bar">
+        <h3>Objetivos del día</h3>
         <div class="filter-group">
           <button type="button" class="chip is-active" data-filter="all">Todos</button>
           <button type="button" class="chip" data-filter="pending">Pendientes</button>
@@ -206,21 +239,32 @@
 
     <!-- SECCIÓN 3: RÉCORDS -->
     <section id="tab-records" class="tab-panel" role="tabpanel">
-      <div class="panel-header">
-        <h2>Récords por día</h2>
-        <p>Ranking de tus días del mejor al peor con tiempos, calificaciones y fotos de evidencia.</p>
+      <div class="panel-card">
+        <div class="card-split">
+          <div>
+            <h2 class="accent-title">Ranking de días</h2>
+            <p class="muted-sm">
+              Ordenados del mejor al peor día con tiempos, calificación y evidencia en IndexedDB.
+            </p>
+          </div>
+          <div class="ring-stat" style="--ring-pct: 75%; --ring-color: var(--grade-green);">
+            <div class="ring-inner">
+              <img src="https://i.imgur.com/gdtazbn.png" alt="Récords" class="handdrawn-icon" />
+            </div>
+          </div>
+        </div>
       </div>
 
       <div id="records-ranking" class="records-grid"></div>
     </section>
   </main>
 
-  <!-- Modal para tomar o elegir foto de evidencia al terminar -->
+  <!-- Modal obligatorio de foto de evidencia al marcar como acabado -->
   <div id="evidence-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="evidence-modal-title">
     <div class="modal-card">
-      <h3 id="evidence-modal-title">Evidencia para completar</h3>
-      <p class="muted">
-        Toma o selecciona una foto de evidencia para marcar este objetivo como acabado (✓).
+      <h3 id="evidence-modal-title" class="accent-title">Evidencia obligatoria</h3>
+      <p class="muted-sm">
+        Sube o toma una foto para cerrar este objetivo con palomita verde (✓).
       </p>
 
       <label class="file-dropzone" for="evidence-input">
@@ -230,7 +274,7 @@
           accept="image/*"
           capture="environment"
         />
-        <span id="evidence-file-label">Toca aquí para abrir cámara o galería</span>
+        <span id="evidence-file-label">Abrir cámara o seleccionar foto</span>
       </label>
 
       <div id="evidence-preview-wrap" class="evidence-preview-wrap hidden">
@@ -241,18 +285,17 @@
 
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost" id="btn-close-modal">
-          Volver
+          Cerrar
         </button>
         <button type="button" class="btn btn-success" id="btn-confirm-evidence" disabled>
-          Confirmar y guardar ✓
+          Guardar con foto ✓
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast de avisos -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
-</html>
+</html>w
